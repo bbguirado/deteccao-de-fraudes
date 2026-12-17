@@ -1,0 +1,22 @@
+﻿# Ambientes e segredos
+.venv/
+venv/
+.env
+.env.*
+
+# Python e Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Dados e modelos locais
+*.csv
+!reports/*.csv
+*.parquet
+*.pkl
+*.joblib
+
+# Sistema
+.DS_Store
+Thumbs.db
