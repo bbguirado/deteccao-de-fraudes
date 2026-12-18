@@ -6,18 +6,18 @@ Quantas fraudes uma equipe encontra ao revisar 62 alertas? No período final des
 
 ## Avaliação temporal
 
-Após remover 1.081 duplicatas, ordenamos as operações por `Time`. Cada instante pertence a um único período. O treino inclui 170.235 operações, a validação 56.745 e o teste 56.746. O pipeline aplica log1p ao valor e ajusta a padronização no treino. A variante com SMOTE cria exemplos apenas durante o ajuste da regressão logística.
+Após remover 1.081 duplicatas, ordenamos as operações por `Time`. Cada instante pertence a um único período. O treino inclui 170.235 operações, a validação 56.745 e o teste 56.746. O pipeline aplica log1p ao valor e ajusta a padronização no treino. A variante com SMOTE cria exemplos apenas durante o ajuste da Logistic Regression.
 
 | Modelo | F1 na validação | Precisão | Recall |
 |---|---:|---:|---:|
-| Random Forest balanceada | 0,8431 | 95,56% | 75,44% |
-| Logística com SMOTE | 0,7835 | 95,00% | 66,67% |
+| Random Forest | 0,8431 | 95,56% | 75,44% |
+| Logistic Regression + SMOTE | 0,7835 | 95,00% | 66,67% |
 | XGBoost | 0,7391 | 97,14% | 59,65% |
-| Logística | 0,6891 | 66,13% | 71,93% |
+| Logistic Regression | 0,6891 | 66,13% | 71,93% |
 
-Cada modelo usa o limiar de maior F1 na [validação](reports/validacao.csv). A floresta venceu com limiar de aproximadamente 0,349879. No [teste](reports/teste.csv), atingiu **F1 de 0,8088**, precisão de 88,71% e recall de 74,32%.
+Cada modelo usa o limiar de maior F1 na [validação](reports/validacao.csv). A Random Forest venceu com limiar de aproximadamente 0,349879. No [teste](reports/teste.csv), atingiu **F1 de 0,8088**, precisão de 88,71% e recall de 74,32%.
 
-![Matriz de confusão da floresta](reports/figures/matriz.png)
+![Matriz de confusão da Random Forest](reports/figures/matriz.png)
 
 As fraudes detectadas somaram 4.793,40 em unidades de Amount. As demais somaram 2.934,27. Com custo unitário por revisão, bloqueio de toda fraude sinalizada e perda integral das demais, o custo simulado é 2.996,27. O painel permite alterar essas hipóteses. Os valores sinalizados representam exposição potencial. A economia efetiva depende da intervenção.
 

@@ -18,10 +18,10 @@ def main():
     df[["Time", "Class"]].assign(periodo=["treino"]*len(train) + ["validacao"]*len(val)
                                 + ["teste"]*len(test)).to_csv(ROOT/"data/processed/divisao.csv", index=False)
     models = {
-        "Logistica": pipeline(LogisticRegression(max_iter=500)),
-        "SMOTE": pipeline(LogisticRegression(max_iter=500), SMOTE(random_state=42)),
+        "Logistic Regression": pipeline(LogisticRegression(max_iter=500)),
+        "Logistic Regression + SMOTE": pipeline(LogisticRegression(max_iter=500), SMOTE(random_state=42)),
         "XGBoost": pipeline(XGBClassifier(n_estimators=100, max_depth=4, n_jobs=4, random_state=42)),
-        "Floresta": pipeline(RandomForestClassifier(n_estimators=80, max_depth=16,
+        "Random Forest": pipeline(RandomForestClassifier(n_estimators=80, max_depth=16,
                              class_weight="balanced", random_state=42, n_jobs=4))
     }
     rows = []
